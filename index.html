@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culto das Mulheres — Ministério Apostólico Adoração Plena</title>
+ 
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+ 
+  <style>
+    /* ─── RESET & BASE ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --rose:       #c9837a;
+      --rose-light: #e8b4ae;
+      --rose-pale:  #f5dbd8;
+      --cream:      #fdf6f0;
+      --warm:       #f0e6dc;
+      --gold:       #b8966e;
+      --gold-light: #d4b896;
+      --text-dark:  #3a2c28;
+      --text-mid:   #7a5c56;
+      --text-soft:  #a88880;
+      --white:      #ffffff;
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+ 
+    /* ─── DECORATIVE PETALS / FLORAL SVG ELEMENTS ─────────── */
+    .petal-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+ 
+    .petal-bg::before,
+    .petal-bg::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.07;
+    }
+ 
+    .petal-bg::before {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--rose), transparent 70%);
+      top: -150px; right: -200px;
+    }
+ 
+    .petal-bg::after {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--gold), transparent 70%);
+      bottom: -100px; left: -150px;
+    }
+ 
+    /* ─── FLOATING PETALS ──────────────────────────────────── */
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+ 
+    .petal {
+      position: absolute;
+      width: 12px;
+      height: 18px;
+      background: linear-gradient(135deg, var(--rose-light), var(--rose-pale));
+      border-radius: 50% 50% 50% 0 / 60% 60% 40% 40%;
+      opacity: 0;
+      animation: falling linear infinite;
+    }
+ 
+    /* individual petals */
+    .petal:nth-child(1)  { left: 8%;   animation-duration: 9s;  animation-delay: 0s;   width: 10px; height: 15px; }
+    .petal:nth-child(2)  { left: 20%;  animation-duration: 12s; animation-delay: 2s;   width: 14px; height: 20px; }
+    .petal:nth-child(3)  { left: 35%;  animation-duration: 10s; animation-delay: 4s; }
+    .petal:nth-child(4)  { left: 52%;  animation-duration: 8s;  animation-delay: 1s;   width: 8px;  height: 13px; }
+    .petal:nth-child(5)  { left: 65%;  animation-duration: 14s; animation-delay: 3s;   width: 16px; height: 22px; }
+    .petal:nth-child(6)  { left: 78%;  animation-duration: 11s; animation-delay: 5s; }
+    .petal:nth-child(7)  { left: 90%;  animation-duration: 9s;  animation-delay: 6s;   width: 9px;  height: 14px; }
+    .petal:nth-child(8)  { left: 45%;  animation-duration: 13s; animation-delay: 7s;   width: 11px; height: 17px; }
+ 
+    @keyframes falling {
+      0%   { transform: translateY(-50px) rotate(0deg)   translateX(0);    opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(40px);  opacity: 0; }
+    }
+ 
+    /* ─── WRAPPER ──────────────────────────────────────────── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 0 0 60px;
+    }
+ 
+    /* ─── HERO HEADER ──────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(170deg, #f9ebe6 0%, #f0dbd5 50%, #e8cfc8 100%);
+      padding: 56px 28px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .hero::after {
+      /*content: '';*/
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 40px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+ 
+    /* decorative line top */
+    .hero-tag {
+      display: inline-block;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+      position: relative;
+    }
+ 
+    .hero-tag::before,
+    .hero-tag::after {
+      content: '— ';
+      color: var(--rose-light);
+    }
+ 
+    .hero-tag::after { content: ' —'; }
+ 
+    /* big M monogram */
+    .monogram {
+      display: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5rem, 22vw, 7rem);
+      font-weight: 300;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--rose);
+      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+      animation: fadeUp 0.9s ease both;
+    }
+ 
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 8vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--text-dark);
+      animation: fadeUp 0.9s 0.15s ease both;
+    }
+ 
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+ 
+    .hero-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-top: 12px;
+      animation: fadeUp 0.9s 0.25s ease both;
+    }
+ 
+    /* gold divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px auto;
+      max-width: 220px;
+    }
+ 
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+ 
+    .divider-diamond {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+ 
+    /* ─── VERSE BANNER ─────────────────────────────────────── */
+    .verse-banner {
+      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
+      padding: 22px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.9s 0.4s ease both;
+    }
+ 
+    .verse-banner::before {
+      content: '"';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 9rem;
+      color: rgba(255,255,255,0.12);
+      top: -20px; left: 10px;
+      line-height: 1;
+    }
+ 
+    .verse-ref {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 6px;
+    }
+ 
+    .verse-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 5vw, 1.35rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.5;
+    }
+ 
+    /* ─── INFO CARDS ───────────────────────────────────────── */
+    .info-section {
+      padding: 36px 24px 8px;
+      animation: fadeUp 0.9s 0.5s ease both;
+    }
+ 
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+ 
+    .info-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(185, 130, 120, 0.1);
+      border: 1px solid rgba(200, 160, 150, 0.15);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+ 
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(185, 130, 120, 0.18);
+    }
+ 
+    .info-card.full {
+      grid-column: 1 / -1;
+    }
+ 
+    .info-icon {
+      width: 38px; height: 38px;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, var(--rose-pale), var(--warm));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+ 
+    .info-icon svg {
+      width: 18px; height: 18px;
+      stroke: var(--rose);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+ 
+    .info-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+ 
+    .info-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+ 
+    .info-sub {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+ 
+    /* ─── MESSAGE SECTION ──────────────────────────────────── */
+    .message-section {
+      padding: 20px 24px;
+      animation: fadeUp 0.9s 0.6s ease both;
+    }
+ 
+    .message-card {
+      background: linear-gradient(160deg, #fdf0ec 0%, #f5e6e0 100%);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 1px solid rgba(200, 160, 150, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .message-card::before {
+      content: '✦';
+      position: absolute;
+      top: 14px; left: 18px;
+      font-size: 0.7rem;
+      color: var(--rose-light);
+    }
+ 
+    .message-card::after {
+      content: '✦';
+      position: absolute;
+      top: 14px; right: 18px;
+      font-size: 0.7rem;
+      color: var(--rose-light);
+    }
+ 
+    .message-heading {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+ 
+    .message-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 4vw, 1.15rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--text-mid);
+    }
+ 
+    /* ─── CHURCH SECTION ───────────────────────────────────── */
+    .church-section {
+      padding: 4px 24px 20px;
+      text-align: center;
+      animation: fadeUp 0.9s 0.7s ease both;
+    }
+ 
+    .church-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 5vw, 1.5rem);
+      font-weight: 500;
+      color: var(--text-dark);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+ 
+    .church-address {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+ 
+    /* ─── BUTTONS ──────────────────────────────────────────── */
+    .buttons-section {
+      padding: 8px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 0.9s 0.8s ease both;
+    }
+ 
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 17px 24px;
+      border-radius: 50px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+ 
+    .btn:active { transform: scale(0.97); }
+ 
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose) 0%, #b96a60 100%);
+      color: var(--white);
+      box-shadow: 0 6px 28px rgba(180, 100, 95, 0.35);
+    }
+ 
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 36px rgba(180, 100, 95, 0.45);
+      transform: translateY(-1px);
+    }
+ 
+    .btn-secondary {
+      background: var(--white);
+      color: var(--rose);
+      border: 1.5px solid var(--rose-light);
+      box-shadow: 0 4px 16px rgba(180, 100, 95, 0.1);
+    }
+ 
+    .btn-secondary:hover {
+      background: var(--rose-pale);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(180, 100, 95, 0.15);
+    }
+ 
+    .btn svg {
+      width: 17px; height: 17px;
+      flex-shrink: 0;
+    }
+ 
+    /* ─── FOOTER FLOURISH ──────────────────────────────────── */
+    .footer-flourish {
+      text-align: center;
+      padding: 10px 24px 0;
+      animation: fadeUp 0.9s 0.9s ease both;
+    }
+ 
+    .footer-flourish p {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--text-soft);
+      text-transform: uppercase;
+    }
+ 
+    /* ─── ANIMATIONS ───────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* ─── FLORAL DECORATIONS ───────────────────────────────── */
+    .floral-top {
+      text-align: center;
+      padding: 20px 0 0;
+      opacity: 0.55;
+      font-size: 1.4rem;
+      letter-spacing: 0.3em;
+      color: var(--rose-light);
+    }
+ 
+    /* ─── RESPONSIVE ADJUSTMENTS ───────────────────────────── */
+    @media (max-width: 360px) {
+      .monogram { font-size: 4.5rem; }
+      .info-value { font-size: 1.25rem; }
+    }
+ 
+    @media (min-width: 480px) {
+      .wrapper { padding-bottom: 80px; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- Background atmosphere -->
+  <div class="petal-bg" aria-hidden="true"></div>
+ 
+  <!-- Floating petals -->
+  <div class="petals-container" aria-hidden="true">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+  </div>
+ 
+  <div class="wrapper">
+ 
+    <!-- ── HERO ── -->
+    <header class="hero">
+      <span class="hero-tag">Você está convidada</span>
+      <div class="monogram" aria-hidden="true">M</div>
+      <h1 class="hero-title">Culto <em>das</em><br>Mulheres</h1>
+      <p class="hero-subtitle">Ministério Apostólico Adoração Plena</p>
+ 
+      <div class="divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+    </header>
+ 
+    <!-- ── VERSE ── -->
+    <section class="verse-banner" aria-label="Versículo tema">
+      <p class="verse-ref">Tema · Ester 4:16</p>
+      <p class="verse-text">
+        "Vai, reúne todos os judeus… e jejuai por mim…
+        e assim entrarei ao rei."
+      </p>
+    </section>
+ 
+    <!-- ── INFO CARDS ── -->
+    <section class="info-section" aria-label="Informações do evento">
+      <div class="info-grid">
+ 
+        <!-- Data -->
+        <div class="info-card">
+          <div class="info-icon">
+            <!-- Calendar icon -->
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <p class="info-label">Data</p>
+          <p class="info-value">16<br>Maio</p>
+          <p class="info-sub">Sexta-feira</p>
+        </div>
+ 
+        <!-- Horário -->
+        <div class="info-card">
+          <div class="info-icon">
+            <!-- Clock icon -->
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>
+            </svg>
+          </div>
+          <p class="info-label">Horário</p>
+          <p class="info-value">19<small style="font-size:0.9rem">h</small>00</p>
+          <p class="info-sub">Portões abertos</p>
+        </div>
+ 
+        <!-- Igreja -->
+        <div class="info-card full">
+          <div class="info-icon">
+            <!-- Heart icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <p class="info-label">Local</p>
+          <!-- ✏️ EDITE: nome e endereço da sua igreja -->
+          <p class="info-value">Ministério Apostólico<br><span style="font-size:1.1rem">Adoração Plena</span></p>
+          <p class="info-sub">Rua Alegre, 123 — Cidade Brasileira</p>
+        </div>
+ 
+      </div>
+    </section>
+ 
+    <!-- ── MENSAGEM ── -->
+    <section class="message-section" aria-label="Mensagem do convite">
+      <div class="message-card">
+        <p class="message-heading">Mensagem</p>
+        <p class="message-text">
+          O Ministério Apostólico Adoração Plena convida<br>
+          você e todo o seu ministério a comparecer ao<br>
+          <strong style="font-style:normal; color:var(--rose); font-weight:600">Culto das Mulheres</strong>,<br>
+          no dia <strong style="font-style:normal; color:var(--text-dark)">16 de maio</strong>,
+          às <strong style="font-style:normal; color:var(--text-dark)">19h00</strong>,
+          na <strong style="font-style:normal; color:var(--text-dark)">Rua Alegre, 123</strong>.<br>
+          Venha adorar a Deus conosco!
+        </p>
+      </div>
+    </section>
+ 
+    <!-- ── CHURCH ── -->
+    <div class="church-section">
+      <div class="divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+    </div>
+ 
+    <!-- ── BUTTONS ── -->
+    <section class="buttons-section" aria-label="Ações">
+ 
+      <!-- WhatsApp — confirmar presença -->
+      <!-- ✏️ EDITE: substitua 5511999999999 pelo número da sua igreja (com DDI+DDD, sem espaços/traços) -->
+      <a
+        class="btn btn-primary"
+        href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20no%20Culto%20das%20Mulheres%20do%20dia%2016%2F05."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Confirmar presença pelo WhatsApp"
+      >
+        <!-- WhatsApp icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.118 1.533 5.845L.057 23.215a.75.75 0 0 0 .926.926l5.37-1.476A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.579-.498-5.071-1.37l-.361-.213-3.731 1.026 1.026-3.731-.213-.361A9.932 9.932 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+        </svg>
+        Confirmar Presença
+      </a>
+ 
+      <!-- Google Maps — ver localização -->
+      <!-- ✏️ EDITE: substitua o endereço na URL do Maps pelo endereço real da sua igreja -->
+      <a
+        class="btn btn-secondary"
+        href="https://www.google.com/maps/search/?api=1&query=Rua+Alegre,+123,+Cidade+Brasileira"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Ver localização no Google Maps"
+      >
+        <!-- Pin / Location icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        Ver Localização
+      </a>
+ 
+    </section>
+ 
+    <!-- ── FOOTER ── -->
+    <footer class="footer-flourish">
+      <p>✦ &nbsp; Vamos juntas adorar a Deus &nbsp; ✦</p>
+    </footer>
+ 
+  </div><!-- /wrapper -->
+ 
+</body>
+</html>
+ 
